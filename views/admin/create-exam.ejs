@@ -1,0 +1,11 @@
+
+<%- include('../partials/adminNavbar', { user }) %>
+<h3>Create Exam</h3>
+
+<form method="POST">
+  <input name="title" placeholder="Exam Title" required><br>
+  <textarea name="description" placeholder="Description"></textarea><br>
+  <input type="number" name="duration" placeholder="Duration (minutes)" required><br>
+  <input type="number" name="totalMarks" placeholder="Total Marks" required><br>
+  <button>Create Exam</button>
+</form>

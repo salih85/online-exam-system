@@ -1,0 +1,32 @@
+<%- include('../partials/studentNavbar', { user }) %>
+
+<div class="container mt-4">
+  <h3>My Results</h3>
+
+  <% if (results.length === 0) { %>
+    <p>No exams attempted yet.</p>
+  <% } else { %>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Exam</th>
+          <th>Score</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% results.forEach(r => { %>
+          <tr>
+            <td><%= r.examId.title %></td>
+            <td><%= r.score %></td>
+            <td>
+              <a href="/student/result/<%= r._id %>" class="btn btn-sm btn-primary">
+                View
+              </a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>

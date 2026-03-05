@@ -1,0 +1,185 @@
+<%- include('../partials/studentNavbar', { user }) %>
+
+<div class="container my-4">
+
+  <div class="exam-header mb-4">
+    <h3 class="fw-bold">📝 <%= exam.title %></h3>
+    <p class="text-muted mb-0">
+      Answer all questions carefully before submitting.
+    </p>
+  </div>
+
+  <form method="POST" class="exam-form">
+
+    <% questions.forEach((q, i) => { %>
+
+      <div class="question-card">
+        <div class="question-title">
+          <span class="q-number"><%= i + 1 %></span>
+          <span><%= q.question %></span>
+        </div>
+
+        <div class="options">
+          <% q.options.forEach((opt, idx) => { %>
+
+            <label class="option">
+              <input
+                type="radio"
+                name="<%= q._id %>"
+                value="<%= idx %>"
+                required
+              />
+              <span class="custom-radio"></span>
+              <span class="option-text"><%= opt %></span>
+            </label>
+
+          <% }) %>
+        </div>
+      </div>
+
+    <% }) %>
+
+    <div class="text-center mt-4">
+      <button class="btn btn-submit px-5">
+        ✅ Submit Exam
+      </button>
+    </div>
+
+  </form>
+
+</div>
+
+<style>
+
+body {
+  background: #f5f7fb;
+}
+
+.exam-header {
+  background: #ffffff;
+  border-left: 6px solid #6c757d;
+  padding: 18px 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.exam-header h3 {
+  margin-bottom: 6px;
+}
+
+.exam-header p {
+  color: #6b7280;
+}
+
+/* ====== Form ====== */
+.exam-form {
+  max-width: 900px;
+  margin: auto;
+}
+
+/* ====== Question Card ====== */
+.question-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+}
+
+/* ====== Question Title ====== */
+.question-title {
+  display: flex;
+  gap: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+
+.q-number {
+  width: 30px;
+  height: 30px;
+  background: #e5e7eb;
+  color: #111827;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .85rem;
+}
+
+/* ====== Options ====== */
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+.option:hover {
+  background: #f9fafb;
+}
+
+.option input {
+  display: none;
+}
+
+/* Custom Radio */
+.custom-radio {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #6b7280;
+  position: relative;
+}
+
+.option input:checked + .custom-radio {
+  border-color: #111827;
+}
+
+.option input:checked + .custom-radio::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #111827;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+}
+
+.option-text {
+  font-size: .95rem;
+  color: #111827;
+}
+
+/* ====== Submit Button ====== */
+.btn-submit {
+  background: #111827;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-weight: 600;
+  padding: 12px 36px;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.btn-submit:hover {
+  background: #000;
+  transform: translateY(-1px);
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 576px) {
+  .question-title {
+    font-size: .95rem;
+  }
+}

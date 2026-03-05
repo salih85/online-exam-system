@@ -1,0 +1,65 @@
+<%- include('../partials/studentNavbar', { user, active: 'results' }) %>
+
+<div class="container mt-4">
+
+  <h3 class="fw-bold mb-3">📄 Exam Result</h3>
+
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">
+        <i class="bi bi-journal-text me-1"></i>
+        <%= result.examId.title %>
+      </h5>
+
+      <p class="mb-1">
+        <strong>Score:</strong>
+        <span class="badge bg-success">
+          <%= result.score %>
+        </span>
+      </p>
+
+      <p class="mb-0">
+        <strong>Total Questions:</strong>
+        <%= result.totalQuestions %>
+      </p>
+    </div>
+  </div>
+
+  <h5 class="mb-3">📝 Answers</h5>
+
+  <% result.answers.forEach((a, i) => { %>
+    <div class="card mb-3">
+      <div class="card-body">
+
+        <p class="fw-semibold mb-2">
+          <%= i + 1 %>. <%= a.questionId.question %>
+        </p>
+
+        <ul class="list-group list-group-flush">
+          <% a.questionId.options.forEach((opt, idx) => { %>
+
+            <li class="list-group-item
+              <%= idx === a.questionId.correctAnswer ? 'list-group-item-success' : '' %>
+              <%= idx === a.selectedOption && idx !== a.questionId.correctAnswer ? 'list-group-item-danger' : '' %>
+            ">
+              <%= opt %>
+              <% if (idx === a.questionId.correctAnswer) { %>
+                ✔
+              <% } %>
+              <% if (idx === a.selectedOption && idx !== a.questionId.correctAnswer) { %>
+                ✖
+              <% } %>
+            </li>
+
+          <% }) %>
+        </ul>
+
+      </div>
+    </div>
+  <% }) %>
+
+  <a href="/student/results" class="btn btn-secondary mt-3">
+    ← Back to Results
+  </a>
+
+</div>

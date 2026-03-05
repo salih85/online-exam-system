@@ -1,0 +1,13 @@
+
+<%- include('../partials/adminNavbar', { user }) %>
+<h3>Admin Dashboard</h3>
+<a href="/admin/exam/create">➕ Create Exam</a>
+
+<ul>
+  <% exams.forEach(exam => { %>
+    <li>
+      <%= exam.title %>
+      <a href="/admin/exam/<%= exam._id %>/question">Add Questions</a>
+    </li>
+  <% }) %>
+</ul>

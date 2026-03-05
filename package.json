@@ -1,0 +1,23 @@
+{
+  "name": "online-exam-system",
+  "version": "1.0.0",
+  "description": "An online exam system built with Node.js and Express",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm i",
+    "start": "node index"
+  },
+  "keywords": [],
+  "author": "salih",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-flash": "^0.1.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "mongoose": "^9.1.5"
+  }
+}

@@ -1,0 +1,29 @@
+
+<%- include('../partials/adminNavbar', { user }) %>
+<h3>Add Questions - <%= exam.title %></h3>
+
+<form method="POST">
+  <input name="question" placeholder="Question" required><br>
+  <input name="option1" placeholder="Option 1" required><br>
+  <input name="option2" placeholder="Option 2" required><br>
+  <input name="option3" placeholder="Option 3" required><br>
+  <input name="option4" placeholder="Option 4" required><br>
+
+  <select name="correctAnswer">
+    <option value="0">Option 1</option>
+    <option value="1">Option 2</option>
+    <option value="2">Option 3</option>
+    <option value="3">Option 4</option>
+  </select>
+
+  <button>Add Question</button>
+</form>
+
+<hr>
+
+<h4>Added Questions</h4>
+<ul>
+  <% questions.forEach(q => { %>
+    <li><%= q.question %></li>
+  <% }) %>
+</ul>
